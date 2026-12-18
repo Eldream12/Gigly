@@ -32,7 +32,7 @@
   --space-10: 40px;
   --space-12: 48px;
   --space-16: 64px;
-  --space-20: 200px;
+  --space-20: 80px;
 
   --section-top: 96px; /* space above the content in every section */
   --section-bottom: 160px; /* space below it */
@@ -104,7 +104,7 @@ body {
 }
 
 .hero h1 {
-  max-width: 13ch;
+  max-width: 15ch;
   text-wrap: balance;
   margin-bottom: var(--space-5);
   font-size: 4rem;
