@@ -20,6 +20,24 @@
   --secondary-font: "Bricolage Grotesque";
   --content-width: 1300px;
   --gutter: 40px; /*the minimum space to keep at the left and right*/
+
+  /* Spacing scale: the number x 4px */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 200px;
+
+  --section-top: 96px; /* space above the content in every section */
+  --section-bottom: 160px; /* space below it */
+  --nav-height: 88px;
+  --card-gap: 32px; /* between cards in every row; motion.css uses it too */
 }
 
 *,
@@ -39,10 +57,10 @@ body {
 
 .hero .per {
   border-radius: 999px;
-  padding: 10px 20px;
+  padding: var(--space-2) var(--space-5);
   background-color: var(--color-accent);
   color: var(--color-accent-txt);
-  max-width: 27ch;
+  width: fit-content; /* exactly as wide as its text */
 }
 
 .navlinks a {
@@ -56,7 +74,7 @@ body {
 .navlinks ul {
   list-style: none;
   display: flex;
-  gap: 60px;
+  gap: var(--space-16);
 }
 
 /* navbar */
@@ -64,8 +82,9 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px max(var(--gutter), (100% - var(--content-width)) / 2);
-  gap: 90px;
+  min-height: var(--nav-height);
+  padding: 0 max(var(--gutter), (100% - var(--content-width)) / 2);
+  gap: var(--space-20);
   position: sticky;
   top: 0;
   z-index: 100;
@@ -77,7 +96,7 @@ body {
 .btn {
   text-decoration: none;
   background-color: var(--color-primary);
-  padding: 10px 20px;
+  padding: var(--space-3) var(--space-6);
   color: var(--color-white);
   border-radius: 999px;
   font-weight: 500;
@@ -87,9 +106,9 @@ body {
 .hero h1 {
   max-width: 13ch;
   text-wrap: balance;
-  margin-bottom: 20px;
+  margin-bottom: var(--space-5);
   font-size: 4rem;
-  letter-spacing: -0.1rem;
+  letter-spacing: -0.025em;
   line-height: 0.9;
   color: var(--color-primary);
   font-family: var(--secondary-font);
@@ -98,7 +117,7 @@ body {
 .hero p {
   max-width: 45ch;
   text-wrap: pretty;
-  margin-bottom: 50px;
+  margin-bottom: var(--space-12);
   font-size: 1rem;
   color: var(--color-muted);
 }
@@ -106,7 +125,7 @@ body {
 .hero-cta {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: var(--space-5);
 }
 
 .hero-cta a {
@@ -114,14 +133,14 @@ body {
   color: var(--color-light);
   font-size: 1rem;
   border: 1px solid var(--color-primary);
-  padding: 12px 35px;
+  padding: var(--space-3) var(--space-8);
   border-radius: 999px;
 }
 
 .hero-cta .cta-btn {
   background-color: var(--color-primary);
   color: var(--color-light);
-  padding: 12px 35px;
+  padding: var(--space-3) var(--space-8);
   border-radius: 999px;
 }
 
@@ -129,9 +148,9 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 80px;
-  padding: 40px 0;
-  min-height: calc(100svh - 86px);
+  gap: var(--space-20);
+  padding: var(--space-10) 0;
+  min-height: calc(100svh - var(--nav-height));
 }
 
 .hero-image {
@@ -141,17 +160,17 @@ body {
 
 #features {
   background-color: var(--section-alt);
-  padding: 100px 0 170px 0;
+  padding: var(--section-top) 0 var(--section-bottom);
   text-align: center;
 }
 
 #features .features-text {
-  padding: 0 0 40px 0;
+  padding: 0 0 var(--space-10);
 }
 
 #features .features-text h2 {
   font-size: 3rem;
-  letter-spacing: -0.1rem;
+  letter-spacing: -0.03em;
   color: var(--color-light);
   font-family: var(--secondary-font);
 }
@@ -159,7 +178,7 @@ body {
 #features .features-text p {
   font-size: 1rem;
   color: var(--color-muted);
-  margin-top: 20px;
+  margin-top: var(--space-5);
 }
 
 .subtitles {
@@ -170,10 +189,10 @@ body {
 
 .cards h3 {
   color: var(--color-light);
-  font-size: 1.7rem;
-  letter-spacing: -1px;
+  font-size: 1.75rem;
+  letter-spacing: -0.035em;
   font-weight: lighter;
-  margin: 16px 0 8px;
+  margin: var(--space-4) 0 var(--space-2);
 }
 
 .size-6 {
@@ -184,13 +203,13 @@ body {
 .cards {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
+  gap: var(--card-gap);
 }
 
 /* features-card */
 .card {
   background: var(--surface);
-  padding: 30% 28px 22px; /* top % = share of the card's width, so it scales */
+  padding: 30% var(--space-6) var(--space-6); /* top % = share of the card's width, so it scales */
   border-radius: var(--radius);
   text-align: center;
   aspect-ratio: 1;
@@ -208,14 +227,14 @@ body {
 }
 
 .how {
-  padding: 100px 0 170px 0;
+  padding: var(--section-top) 0 var(--section-bottom);
   background-color: var(--color-dark);
   text-align: center;
 }
 
 .how h2 {
   font-size: 3rem;
-  letter-spacing: -0.1rem;
+  letter-spacing: -0.03em;
   color: var(--color-light);
   font-family: var(--secondary-font);
 }
@@ -223,30 +242,30 @@ body {
 .how p {
   color: var(--color-muted);
   font-size: 1rem;
-  margin: 0 0 30px 0;
+  margin: var(--space-5) 0 var(--space-8);
 }
 
 .tab-panel h3 {
   color: var(--color-light);
   font-weight: lighter;
-  font-size: 1.7rem;
-  letter-spacing: -1px;
-  margin: 16px 0 8px;
+  font-size: 1.75rem;
+  letter-spacing: -0.035em;
+  margin: var(--space-4) 0 var(--space-2);
 }
 
 .tab-buttons {
   display: inline-flex;
   background: var(--surface);
-  padding: 8px;
+  padding: var(--space-2);
   border-radius: 999px;
-  margin-bottom: 40px;
-  gap: 5px;
+  margin-bottom: var(--space-10);
+  gap: var(--space-1);
 }
 
 .tab-btn {
   border: none;
   background: transparent;
-  padding: 10px 24px;
+  padding: var(--space-3) var(--space-6);
   border-radius: 999px;
   font-family: var(--primary-font);
   font-size: 1rem;
@@ -265,7 +284,7 @@ body {
 .tab-panel {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
+  gap: var(--card-gap);
 }
 
 .hidden {
@@ -274,7 +293,7 @@ body {
 
 .step {
   background: var(--surface);
-  padding: 30% 40px 22px;
+  padding: 30% var(--space-10) var(--space-6);
   border-radius: var(--radius);
   text-align: center;
   aspect-ratio: 1;
@@ -284,6 +303,7 @@ body {
 .step p {
   color: var(--color-muted);
   font-size: 1rem;
+  margin: 0;
   /* max-width: 29ch; */
 }
 
@@ -292,8 +312,8 @@ body {
   font-weight: 600;
   font-size: 2rem;
   border-radius: 50%;
-  height: 44px;
-  width: 44px;
+  height: var(--space-12);
+  width: var(--space-12);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -304,21 +324,21 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 24px;
-  margin: 100px 0 40px;
+  gap: var(--space-6);
+  margin: var(--section-top) 0 var(--space-10);
 }
 
 .toggle-txt {
   background: var(--color-accent);
   color: var(--color-accent-txt);
   font-size: 1rem;
-  border-radius: 30px;
-  padding: 5px 15px 5px 15px;
+  border-radius: 999px;
+  padding: var(--space-1) var(--space-4);
 }
 
 .pricing h2 {
   font-size: 3rem;
-  letter-spacing: -0.1rem;
+  letter-spacing: -0.03em;
   color: var(--color-light);
   font-family: var(--secondary-font);
   text-align: center;
@@ -327,13 +347,13 @@ body {
 .pricing .paragraph {
   color: var(--color-muted);
   font-size: 1rem;
-  margin-bottom: 44px;
+  margin: var(--space-5) 0 var(--space-12);
   text-align: center;
 }
 
 .switch {
   position: relative;
-  width: 58px;
+  width: 56px;
   height: 32px;
 }
 
@@ -369,20 +389,20 @@ body {
   background: var(--color-primary);
 }
 .switch input:checked + .slider::before {
-  transform: translateX(26px);
+  transform: translateX(24px); /* 56 wide - 24 knob - 4 each side */
 }
 
 /* price card */
 .pricing-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 30px;
+  gap: var(--card-gap);
 }
 
 .price-card {
-  border: 1.5px solid var(--border);
+  border: 1px solid var(--border);
   border-radius: var(--radius);
-  padding: 22px 40px;
+  padding: var(--space-6) var(--space-10);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -390,7 +410,7 @@ body {
 
 .price-card h3 {
   font-size: 2rem;
-  letter-spacing: -1px;
+  letter-spacing: -0.03em;
 }
 
 .price-card .p-head {
@@ -400,7 +420,7 @@ body {
 .amount {
   font-size: 2rem;
   font-weight: 600;
-  margin: 40px 0 0;
+  margin: var(--space-10) 0 0;
   color: var(--color-light);
 }
 
@@ -424,7 +444,7 @@ body {
 
 .pricing {
   background-color: var(--section-alt);
-  padding: 100px 0 170px 0;
+  padding: var(--section-top) 0 var(--section-bottom);
 }
 
 .type {
@@ -441,12 +461,8 @@ body {
   color: var(--color-accent-txt);
 }
 
-.price-card ul {
-  list-style: none;
-}
-
 .price-card li {
-  padding: 7px 0 7px 28px;
+  padding: var(--space-2) 0 var(--space-2) var(--space-8);
   position: relative;
 }
 
@@ -462,25 +478,21 @@ body {
   color: #ff6b4a;
 }
 
-.price-card {
-  display: flex;
-  flex-direction: column;
-}
-
 .price-card ul {
+  list-style: none;
   flex: 1;
-  margin: 40px 0 40px;
+  margin: var(--space-10) 0;
 }
 
 .price-card .btn {
   display: block;
   text-align: center;
-  padding: 12px 35px;
+  padding: var(--space-3) var(--space-8);
   border-radius: 999px;
-  border: 1.5px solid var(--color-primary);
+  border: 1px solid var(--color-primary);
   color: var(--color-white);
   font-size: 1rem;
-  margin: 0 0 20px 0;
+  margin: 0 0 var(--space-5);
 }
 
 .price-card .btn-outline {
@@ -490,25 +502,26 @@ body {
 
 .badge {
   position: absolute;
-  top: -13px;
-  left: 28px;
+  top: 0;
+  transform: translateY(-50%); /* sits exactly halfway over the border */
+  left: var(--space-10);
   background: #ff6b4a;
   color: var(--color-light);
   font-size: 1rem;
-  padding: 4px 12px;
+  padding: var(--space-1) var(--space-3);
   border-radius: 999px;
 }
 
 .container h2 {
   text-align: center;
   font-size: 3rem;
-  letter-spacing: -0.1rem;
+  letter-spacing: -0.03em;
   color: var(--color-light);
   font-family: var(--secondary-font);
 }
 
 .section-sub {
-  margin: 20px 0 100px;
+  margin: var(--space-5) 0 var(--section-top);
   color: var(--color-muted);
   font-size: 1rem;
   text-align: center;
@@ -516,13 +529,13 @@ body {
 
 .testimonials {
   background: var(--color-dark);
-  padding: 100px 0 170px 0;
+  padding: var(--section-top) 0 var(--section-bottom);
 }
 
 /* The slider window: as wide as the screen (up to 1600px), with soft
    faded edges instead of a hard cut-off line.
    Rule: one set of cards must be wider than this window, or the row
-   runs out. One set = 5 cards x (300px + 30px gap) = 1650px > 1600px. */
+   runs out. One set = 5 cards x (300px + 32px gap) = 1660px > 1600px. */
 .quote-grid {
   position: relative;
   overflow: hidden;
@@ -556,17 +569,17 @@ body {
 
 .quote-track {
   display: flex;
-  gap: 30px;
+  gap: var(--card-gap);
   width: max-content;
 }
 
 .quote-card {
-  background: #221f2c;
+  background: var(--surface);
   border-radius: var(--radius);
-  padding: 30px 28px;
+  padding: var(--space-8) var(--space-6);
   display: flex;
   flex-direction: column;
-  gap: 22px;
+  gap: var(--space-6);
   /* A real width (not flex-basis) so Safari measures the strip correctly */
   width: 300px;
   flex-shrink: 0;
@@ -582,7 +595,7 @@ body {
 .person {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: var(--space-4);
 }
 
 .person small {
@@ -591,8 +604,8 @@ body {
 }
 
 .avatar {
-  width: 46px;
-  height: 46px;
+  width: var(--space-12);
+  height: var(--space-12);
   border-radius: 50%;
   background: var(--color-primary);
   color: white;
@@ -603,25 +616,25 @@ body {
 }
 
 .faq {
-  background-color: var(--color-dark);
-  padding: 100px 0 170px 0;
+  background-color: var(--section-alt);
+  padding: var(--section-top) 0 var(--section-bottom);
 }
 
 .faq h2 {
   font-size: 3rem;
-  letter-spacing: -0.1rem;
+  letter-spacing: -0.03em;
   color: var(--color-light);
   font-family: var(--secondary-font);
   text-align: center;
 }
 
 .faq-list {
-  max-width: 800px;
-  margin: 0 auto;
+  width: min(800px, 100% - 2 * var(--gutter));
+  margin-inline: auto;
 }
 
 .faq-item {
-  border-bottom: 1.5px solid var(--color-primary);
+  border-bottom: 1px solid var(--color-primary);
 }
 
 .faq-question {
@@ -630,19 +643,19 @@ body {
   border: none;
   text-align: left;
   font-family: var(--primary-font);
-  font-size: 1.2rem;
+  font-size: 1.25rem;
   color: var(--color-light);
   font-weight: 500;
-  padding: 20px 0;
+  padding: var(--space-5) 0;
   cursor: pointer;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 20px;
+  gap: var(--space-5);
 }
 
 .faq-question .faq-icon {
-  font-size: 26px;
+  font-size: 1.5rem;
   color: var(--color-accent-txt);
   transition: transform 0.25s;
   flex: none;
@@ -654,56 +667,159 @@ body {
 
 .faq-answer {
   color: #b8b2c9;
-  padding-bottom: 22px;
+  padding-bottom: var(--space-6);
 }
 
-.faq {
-  background: var(--section-alt);
-}
+/* ---------- signup ---------- */
 
+/* 1. the section */
 .signup {
-  padding-top: 0;
+  padding-bottom: var(--section-top);
+  background: var(--section-alt);
+  scroll-margin-top: var(
+    --nav-height
+  ); /* stops the sticky navbar covering the box */
 }
 
-.signup h2 {
-  font-size: 3rem;
-  font-family: var(--secondary-font);
-  color: var(--color-light);
-  letter-spacing: -0.1rem;
-}
-
-.signup-box p {
-  color: #e3dafc; /* soft lavender, quieter than the heading */
-  margin-bottom: 32px;
-}
-
+/* 2. the purple box (its width comes from the shared rule near the top) */
 .signup-box {
-  margin: 0 auto;
+  padding: var(--space-20) var(--space-16);
   background: var(--color-primary);
   border-radius: var(--radius);
-  padding: 24px 64px;
   text-align: center;
 }
 
+/* 3. the text */
+.signup h2 {
+  margin-bottom: var(--space-4);
+  font-family: var(--secondary-font);
+  font-size: 3rem;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  color: var(--color-light);
+}
 
+.signup-box p {
+  margin-bottom: var(--space-8);
+  color: #e3dafc; /* soft lavender, quieter than the heading */
+}
 
+/* 4. the form */
+.signup-form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-4);
+  max-width: 480px;
+  margin-inline: auto;
+}
 
+/* what the email box and the button share */
+.signup-form input,
+.signup-form .btn {
+  height: var(--space-12);
+  border: none;
+  border-radius: 999px;
+  background: var(--color-dark);
+  font-family: inherit;
+  font-size: 1rem;
+}
 
+.signup-form input {
+  flex: 1 1 240px;
+  min-width: 0;
+  padding: 0 var(--space-5);
+  color: var(--color-white);
+}
 
+.signup-form .btn {
+  padding: 0 var(--space-6);
+  color: white;
+  cursor: pointer;
+}
 
+@media (max-width: 600px) {
+  :root {
+    --gutter: 20px;
+    --section-top: 64px;
+    --section-bottom: 80px;
+  }
 
+  .hero h1 {
+    font-size: 3rem;
+  }
 
+  #features .features-text h2,
+  .how h2,
+  .pricing h2,
+  .container h2,
+  .faq h2 {
+    font-size: 2.25rem;
+    line-height: 1.2;
+  }
 
+  .toggle-wrap {
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
 
+  .price-card {
+    padding: var(--space-6);
+  }
 
+  .badge {
+    left: var(--space-6);
+  }
+}
 
-
-
-
-
+/* ---------- smaller screens ---------- */
 @media (max-width: 900px) {
+  .navbar {
+    gap: var(--space-4);
+  }
+
+  .navlinks {
+    display: none;
+  }
+
   .hero {
     flex-direction: column;
+    justify-content: center;
+    gap: var(--space-12);
     text-align: center;
+  }
+
+  .hero h1,
+  .hero p {
+    margin-inline: auto;
+  }
+
+  .hero-cta {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  #features .features-text,
+  .how h2,
+  .para-how,
+  .pricing h2,
+  .paragraph,
+  .container h2,
+  .faq h2,
+  .section-sub {
+    padding-inline: var(--gutter);
+    text-wrap: balance;
+  }
+
+  .cards,
+  .tab-panel,
+  .pricing-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .card,
+  .step {
+    aspect-ratio: auto;
+    padding: var(--space-10) var(--space-6);
   }
 }
