@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gigly - Trusted Session Musicians</title>
+    <link rel="stylesheet" href="styles/style.css" />
+    <link rel="stylesheet" href="styles/motion.css" />
+    <script src="JavaScript/script.js" defer></script>
+    <script src="JavaScript/motion.js" defer></script>
+  </head>
+  <body>
+    <header class="navbar">
+      <div class="logo">
+        <img src="images/logo/Gigly logo.png" width="80" alt="" />
+      </div>
+
+      <nav class="navlinks">
+        <ul>
+          <li><a href="#features">Features</a></li>
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#pricing">Pricing</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <a href="#signup" class="btn">Get started</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div>
+          <p class="per">For churches, studios and events</p>
+          <h1>Book trusted session musicians in minutes</h1>
+          <p>
+            Browse verified players, check their availability, and book with
+            secure payment. No more last-minute calls.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#signup" class="cta-btn">Find a musician</a>
+            <a href="">See how it works</a>
+          </div>
+        </div>
+        <div>
+          <img
+            src="images/hero/Artboard 1.png"
+            class="hero-image"
+            width="620"
+            alt=""
+          />
+        </div>
+      </section>
+
+      <!-- features -->
+      <section id="features" class="features">
+        <div class="features-text">
+          <h2>Why people book with Gigly</h2>
+          <p>No more last-minute phone calls hoping someone is free.</p>
+        </div>
+        <!-- cards -->
+        <div class="cards">
+          <div class="card">
+            <div class="icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                class="size-6"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M12.516 2.17a.75.75 0 0 0-1.032 0 11.209 11.209 0 0 1-7.877 3.08.75.75 0 0 0-.722.515A12.74 12.74 0 0 0 2.25 9.75c0 5.942 4.064 10.933 9.563 12.348a.749.749 0 0 0 .374 0c5.499-1.415 9.563-6.406 9.563-12.348 0-1.39-.223-2.73-.635-3.985a.75.75 0 0 0-.722-.516l-.143.001c-2.996 0-5.717-1.17-7.734-3.08Zm3.094 8.016a.75.75 0 1 0-1.22-.872l-3.236 4.53L9.53 12.22a.75.75 0 0 0-1.06 1.06l2.25 2.25a.75.75 0 0 0 1.14-.094l3.75-5.25Z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </div>
+            <h3>Verified players</h3>
+            <p class="subtitles">
+              Find verified players by instrument, genre and location
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                class="size-6"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M12 2.25c-5.385 0-9.75 4.365-9.75 9.75s4.365 9.75 9.75 9.75 9.75-4.365 9.75-9.75S17.385 2.25 12 2.25ZM12.75 6a.75.75 0 0 0-1.5 0v6c0 .414.336.75.75.75h4.5a.75.75 0 0 0 0-1.5h-3.75V6Z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </div>
+            <h3>Fast bookings</h3>
+            <p class="subtitles">
+              See who's free on your date before you reach out.
+            </p>
+          </div>
+
+          <div class="card">
+            <div class="icon">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="currentColor"
+                class="size-6"
+              >
+                <path
+                  fill-rule="evenodd"
+                  d="M12 1.5a5.25 5.25 0 0 0-5.25 5.25v3a3 3 0 0 0-3 3v6.75a3 3 0 0 0 3 3h10.5a3 3 0 0 0 3-3v-6.75a3 3 0 0 0-3-3v-3c0-2.9-2.35-5.25-5.25-5.25Zm3.75 8.25v-3a3.75 3.75 0 1 0-7.5 0v3h7.5Z"
+                  clip-rule="evenodd"
+                />
+              </svg>
+            </div>
+            <h3>Secured Payment</h3>
+            <p class="subtitles">
+              Confirm and pay in one place. No last-minute calls.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section id="how" class="how">
+        <h2>How it works</h2>
+        <p class="para-how">
+          Gigly makes it easy to find and book verified session musicians for
+          your event.
+        </p>
+        <div class="tab-buttons">
+          <button class="tab-btn active" data-tab="clients">For Clients</button>
+          <button class="tab-btn" data-tab="musicians">For Musicians</button>
+        </div>
+
+        <!-- panel-1 for clients -->
+        <div class="tab-panel" id="clients">
+          <div class="step">
+            <span class="step-number">1</span>
+            <h3>Tell us what you need</h3>
+            <p>Choose the instrument, date, and type of event.</p>
+          </div>
+          <div class="step">
+            <span class="step-number">2</span>
+            <h3>Pick a musician</h3>
+            <p>Browse verified players and check their availability.</p>
+          </div>
+          <div class="step">
+            <span class="step-number">3</span>
+            <h3>Book and pay securely</h3>
+            <p>Confirm your booking. Payment is released after the gig.</p>
+          </div>
+        </div>
+
+        <!-- panel-2 for musicians, hidden at start -->
+        <div class="tab-panel hidden" id="musicians">
+          <div class="step">
+            <span class="step-number">1</span>
+            <h3>Create your profile</h3>
+            <p>Add your instruments, experience, and sample videos.</p>
+          </div>
+          <div class="step">
+            <span class="step-number">2</span>
+            <h3>Get booking requests</h3>
+            <p>Clients near you find you and send gig offers.</p>
+          </div>
+          <div class="step">
+            <span class="step-number">3</span>
+            <h3>Play and get paid</h3>
+            <p>
+              Show up, play well, and receive payment straight to your account.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- pricing -->
+      <section class="pricing" id="pricing">
+        <h2 class="section-title">Simple pricing</h2>
+        <p class="paragraph">
+          Start free. Upgrade when you're booking every week.
+        </p>
+
+        <!-- toggle -->
+        <div class="toggle-wrap">
+          <span class="type">Monthly</span>
+          <label class="switch">
+            <input type="checkbox" id="priceToggle" />
+            <span class="slider"></span>
+          </label>
+          <span class="type">Yearly</span>
+          <p class="toggle-txt">2 months free</p>
+        </div>
+
+        <div class="pricing-grid">
+          <div class="price-card">
+            <h3 class="p-head">Free</h3>
+            <p class="desc des">For one-off events</p>
+            <div class="amount amt">
+              ₦<span class="price" data-monthly="0" data-yearly="0">0</span>
+            </div>
+            <p class="period">forever</p>
+            <ul>
+              <li class="other-li">2 bookings a month</li>
+              <li class="other-li">Browse all musicians</li>
+              <li class="other-li">Secure payment</li>
+            </ul>
+            <a href="#signup" class="btn btn-outline">Start free</a>
+          </div>
+
+          <div class="price-card popular">
+            <span class="badge">Most popular</span>
+            <h3>Pro</h3>
+            <p class="desc">For churches and studios</p>
+            <div class="amount">
+              ₦<span class="price" data-monthly="5000" data-yearly="50000"
+                >5,000</span
+              >
+            </div>
+            <p class="period period-label">per month</p>
+            <ul>
+              <li>Unlimited bookings</li>
+              <li>Recurring Sunday bookings</li>
+              <li>Recurring Sunday bookings</li>
+              <li>Priority support</li>
+            </ul>
+            <a href="#signup" class="btn">Get Pro</a>
+          </div>
+
+          <div class="price-card other">
+            <h3 class="p-head">Band</h3>
+            <p class="desc des">For booking full bands</p>
+            <div class="amount amt">
+              ₦<span class="price" data-monthly="15000" data-yearly="150000"
+                >15,000</span
+              >
+            </div>
+            <p class="period period-label">per month</p>
+            <ul>
+              <li class="other-li">Everything in Pro</li>
+              <li class="other-li">Book up to 8 players at once</li>
+              <li class="other-li">Dedicated booking manager</li>
+            </ul>
+            <a href="#signup" class="btn btn-outline">Get Band</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="testimonials">
+        <div class="container">
+          <h2 class="section-title">
+            Loved by people who need music to go right
+          </h2>
+          <p class="section-sub">
+            Directors, studio owners and planners use Gigly every week.
+          </p>
+
+          <div class="quote-grid">
+            <div class="quote-track">
+              <div class="quote-card">
+                <blockquote>
+                  "Our keyboardist travelled last minute. We found a replacement
+                  on Gigly in twenty minutes, and he knew every song."
+                </blockquote>
+                <div class="person">
+                  <span class="avatar" style="background: #ff6b4a">AO</span>
+                  <div>
+                    Ada Okafor
+                    <small class="avatar-title">Church Music Director</small>
+                  </div>
+                </div>
+              </div>
+              <div class="quote-card">
+                <blockquote>
+                  "I book bass and drums for sessions through Gigly now. The
+                  players arrive on time and ready to record."
+                </blockquote>
+                <div class="person">
+                  <span class="avatar">TB</span>
+                  <div>
+                    Tunde Bello
+                    <small class="avatar-title">Studio Owner</small>
+                  </div>
+                </div>
+              </div>
+              <div class="quote-card">
+                <blockquote>
+                  "I used to make ten calls for one wedding band. Now I compare
+                  players, book, and pay in one place."
+                </blockquote>
+                <div class="person">
+                  <span class="avatar" style="background: #a91f00">ZM</span>
+                  <div>
+                    Zainab Musa
+                    <small class="avatar-title">Event Planner</small>
+                  </div>
+                </div>
+              </div>
+              <div class="quote-card">
+                <blockquote>
+                  "Gigly helped me find a last-minute keyboardist for our church
+                  service. The process was seamless and stress free."
+                </blockquote>
+                <div class="person">
+                  <span class="avatar" style="background: #65a900">DO</span>
+                  <div>
+                    Daniel Onyah
+                    <small class="avatar-title">Music Producer</small>
+                  </div>
+                </div>
+              </div>
+              <div class="quote-card">
+                <blockquote>
+                  "I booked a drummer for a wedding through Gigly. He was
+                  professional and played beautifully."
+                </blockquote>
+                <div class="person">
+                  <span class="avatar" style="background: #3e00a9">BJ</span>
+                  <div>
+                    Benjamin Okoro
+                    <small class="avatar-title">Audio Engineer</small>
+                  </div>
+                </div>
+              </div>
+              <!-- duplicates -->
+              <div class="quote-card" aria-hidden="true">
+                <blockquote>
+                  "Our keyboardist travelled last minute. We found a replacement
+                  on Gigly in twenty minutes, and he knew every song."
+                </blockquote>
+                <div class="person">
+                  <span class="avatar" style="background: #ff6b4a">AO</span>
+                  <div>
+                    Ada Okafor
+                    <small class="avatar-title">Church Music Director</small>
+                  </div>
+                </div>
+              </div>
+              <div class="quote-card" aria-hidden="true">
+                <blockquote>
+                  "I book bass and drums for sessions through Gigly now. The
+                  players arrive on time and ready to record."
+                </blockquote>
+                <div class="person">
+                  <span class="avatar">TB</span>
+                  <div>
+                    Tunde Bello
+                    <small class="avatar-title">Studio Owner</small>
+                  </div>
+                </div>
+              </div>
+              <div class="quote-card" aria-hidden="true">
+                <blockquote>
+                  "I used to make ten calls for one wedding band. Now I compare
+                  players, book, and pay in one place."
+                </blockquote>
+                <div class="person">
+                  <span class="avatar" style="background: #a91f00">ZM</span>
+                  <div>
+                    Zainab Musa
+                    <small class="avatar-title">Event Planner</small>
+                  </div>
+                </div>
+              </div>
+              <div class="quote-card" aria-hidden="true">
+                <blockquote>
+                  "Gigly helped me find a last-minute keyboardist for our church
+                  service. The process was seamless and stress free."
+                </blockquote>
+                <div class="person">
+                  <span class="avatar" style="background: #65a900">DO</span>
+                  <div>
+                    Daniel Onyah
+                    <small class="avatar-title">Music Producer</small>
+                  </div>
+                </div>
+              </div>
+              <div class="quote-card" aria-hidden="true">
+                <blockquote>
+                  "I booked a drummer for a wedding through Gigly. He was
+                  professional and played beautifully."
+                </blockquote>
+                <div class="person">
+                  <span class="avatar" style="background: #3e00a9">BJ</span>
+                  <div>
+                    Benjamin Junior
+                    <small class="avatar-title">Audio Engineer</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq" id="faq">
+        <h2 class="section-title">Questions people ask</h2>
+        <p class="section-sub">
+          Can't find your answer? Join the waitlist and ask us.
+        </p>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question">
+              How do I pay musicians?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer hidden">
+              You pay through Gigly when you book. We hold the money and release
+              it to the musician after the gig.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              Can I cancel my booking?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer hidden">
+              Yes. Cancel at least 48 hours before the gig for a full refund.
+              Later cancellations may include a small fee for the musician.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              How are musicians verified?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer hidden">
+              Each player submits ID, sample performance videos and references.
+              Reviews from past gigs show on every profile.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              Which cities do you cover?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer hidden">
+              We're starting in Minna, Abuja and Lagos, with more cities as
+              musicians join.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question">
+              I am a musician. How do I join?
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer hidden">
+              Join the waitlist below, then create your profile when we launch.
+              It's free for musicians.
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="signup" id="signup">
+        <div class="signup-box">
+          <h2>Be first when Gigly launches</h2>
+          <p>Join the waitlist and get your first booking fee-free.</p>
+
+          <form class="signup-form" id="signupForm" novalidate>
+            <input type="email" id="emailinput" placeholder="you@example.com">
+            <button type="submit" class="btn">Join Waitlist</button>
+          </form>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

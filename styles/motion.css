@@ -1,0 +1,19 @@
+@keyframes quote-slide {
+  to {
+    transform: translateX(calc(-50% - 15px));
+  }
+}
+
+.quote-track {
+  animation: quote-slide 40s linear infinite;
+}
+
+.quote-grid:has(.quote-card:hover) .quote-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quote-track {
+    animation: none;
+  }
+}
