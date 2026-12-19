@@ -1,3 +1,30 @@
+/* main {
+  overflow-x: clip;
+}
+
+.hero {
+  position: relative;
+  isolation: isolate;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0 calc(50% - 50vw);
+  z-index: -1;
+  background: radial-gradient(
+    200px circle at var(--x, 50%) var(--y, 50%),
+    rgb(108 60 225 / 0.1),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.hero:hover::before {
+  opacity: 1;
+} */
+
 @keyframes quote-slide {
   to {
     transform: translateX(calc(-50% - var(--card-gap) / 2));
@@ -12,8 +39,299 @@
   animation-play-state: paused;
 }
 
+/* ---------- shared timing: change these to speed everything up or down ---------- */
+:root {
+  --ease: cubic-bezier(0.16, 1, 0.3, 1); /* quick start, soft landing */
+  --time-hover: 0.35s;
+  --time-enter: 0.8s;
+}
+
+/* ---------- page load: the hero arrives piece by piece ---------- */
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 28px;
+  }
+}
+
+@keyframes grow {
+  from {
+    opacity: 0;
+    scale: 0.95;
+  }
+}
+
+@keyframes float {
+  50% {
+    translate: 0 -10px;
+  }
+}
+
+.hero .per,
+.hero h1,
+.hero h1 + p,
+.hero-cta {
+  animation: rise var(--time-enter) var(--ease) backwards;
+}
+
+.hero h1 {
+  animation-delay: 0.1s;
+}
+
+.hero h1 + p {
+  animation-delay: 0.2s;
+}
+
+.hero-cta {
+  animation-delay: 0.3s;
+}
+
+.hero-image {
+  animation:
+    grow 1s var(--ease) 0.2s backwards,
+    float 8s ease-in-out 1.2s infinite;
+}
+
+/* ---------- headings: a soft gradient follows the mouse ---------- */
+
+/* Registering --spot as a length lets the browser animate it */
+@property --spot {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+.hero h1,
+main h2 {
+  --glow-1: #a78bfa; /* light purple */
+  --glow-2: #8f8a9e; /* grey */
+  background: radial-gradient(
+    circle at var(--x, 50%) var(--y, 50%),
+    var(--glow-1),
+    var(--glow-2) calc(var(--spot) * 0.6),
+    currentColor var(--spot)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent; /* lets the gradient show through the letters */
+  transition: --spot 0.5s var(--ease);
+}
+
+.hero h1 {
+  --glow-1: #e4e3e3; /* greys only for the h1 */
+  --glow-2: #a5a0b8;
+}
+
+.hero h1:hover,
+main h2:hover {
+  --spot: 260px;
+}
+
+/* ---------- price cards: a light behind the mouse ---------- */
+.price-card {
+  isolation: isolate;
+}
+
+.price-card::after {
+  --light: rgb(108 60 225 / 0.18); /* purple for Free and Band */
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: radial-gradient(
+    300px circle at var(--x, 50%) var(--y, 50%),
+    var(--light),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+
+.price-card.popular::after {
+  --light: rgb(233 121 16 / 0.2); /* orange for Pro */
+}
+
+.price-card:hover::after {
+  opacity: 1;
+}
+
+/* ---------- hover: buttons, links, cards ---------- */
+.btn,
+.hero-cta a {
+  transition:
+    transform var(--time-hover) var(--ease),
+    box-shadow var(--time-hover) var(--ease);
+}
+
+.btn:hover,
+.hero-cta a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 28px rgb(108 60 225 / 0.35);
+}
+
+.btn:active,
+.hero-cta a:active {
+  transform: translateY(0);
+}
+
+.navlinks a {
+  position: relative;
+  transition: color var(--time-hover);
+}
+
+.navlinks a::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -4px;
+  height: 2px;
+  background: var(--color-primary);
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--time-hover) var(--ease);
+}
+
+.navlinks a:hover {
+  color: var(--color-light);
+}
+
+.navlinks a:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.card,
+.step,
+.price-card {
+  transition:
+    transform var(--time-hover) var(--ease),
+    box-shadow var(--time-hover) var(--ease);
+}
+
+.card:hover,
+.step:hover,
+.price-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 20px 44px rgb(0 0 0 / 0.3);
+}
+
+.icon svg {
+  transition: transform var(--time-hover) var(--ease);
+}
+
+.card:hover .icon svg {
+  transform: scale(1.12) rotate(-6deg);
+}
+
+/* ---------- scroll reveal: motion.js adds .reveal and .is-visible ---------- */
+
+/* Uses translate (not transform), so it never fights the hover lift above */
+.reveal {
+  opacity: 0;
+  translate: 0 36px;
+  transition:
+    opacity var(--time-enter) var(--ease) var(--delay, 0s),
+    translate var(--time-enter) var(--ease) var(--delay, 0s),
+    transform var(--time-hover) var(--ease),
+    box-shadow var(--time-hover) var(--ease),
+    --spot 0.5s var(--ease);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* ---------- overlaps: How it works slides over Features, signup over FAQ (larger screens) ---------- */
+@media (min-width: 1101px) {
+  /* every section after Features sits on top of it */
+  .features ~ section {
+    position: relative;
+    z-index: 1;
+  }
+
+  /* the two that stay pinned */
+  .features,
+  .features ~ .faq {
+    position: sticky;
+    top: var(--stick-top, 0px); /* from motion.js */
+  }
+
+  /* a layer in the same colour as the section: it gets stronger as the next
+     section covers it, so the text fades away and no edge shows */
+  .features::after,
+  .faq::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--section-alt);
+    opacity: calc(1.7 * var(--cover, 0)); /* above 1, so the fade finishes early */
+    pointer-events: none;
+  }
+
+  .features ~ .signup {
+    z-index: 2; /* slides over the FAQ; same background, so it blends in */
+    padding-top: var(--section-top);
+    scroll-margin-top: var(--space-6);
+  }
+}
+
+/* ---------- scroll ruler on the right (built by motion.js) ---------- */
+.ruler {
+  position: fixed;
+  top: 50%;
+  right: 12px;
+  z-index: 50;
+  width: 12px;
+  height: 200px;
+  transform: translateY(-50%);
+  pointer-events: none;
+  /* a small line every 20px */
+  background: repeating-linear-gradient(
+    var(--border) 0 1px,
+    transparent 1px 20px
+  );
+  border-right: 1px solid var(--border);
+}
+
+.ruler-mark {
+  position: absolute;
+  top: calc(var(--progress, 0) * 100%);
+  right: 0;
+  width: 12px;
+  height: 2px;
+  background: var(--color-accent-txt);
+}
+
+.ruler-mark::before {
+  content: attr(data-percent);
+  position: absolute;
+  right: 0;
+  bottom: 4px;
+  font-size: 0.6875rem;
+  line-height: 1;
+  color: var(--color-muted);
+}
+
+@media (max-width: 1100px) {
+  .ruler {
+    display: none;
+  }
+}
+
+/* ---------- smooth scrolling for the menu links ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ---------- people who turn motion off in their settings ---------- */
 @media (prefers-reduced-motion: reduce) {
-  .quote-track {
-    animation: none;
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

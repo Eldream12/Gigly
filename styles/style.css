@@ -18,6 +18,8 @@
   --radius: 12px;
   --primary-font: "Instrument Sans", system-ui, sans-serif;
   --secondary-font: "Bricolage Grotesque";
+  --text-body: 0.9375rem; /* 15px, for paragraphs and lists */
+  --text-h2: 2.5rem; /* 40px, for section headings */
   --content-width: 1300px;
   --gutter: 40px; /*the minimum space to keep at the left and right*/
 
@@ -32,7 +34,7 @@
   --space-10: 40px;
   --space-12: 48px;
   --space-16: 64px;
-  --space-20: 80px;
+  --space-20: 180px;
 
   --section-top: 96px; /* space above the content in every section */
   --section-bottom: 160px; /* space below it */
@@ -53,6 +55,16 @@ body {
   background-color: var(--color-dark);
   line-height: 1.6;
   color: var(--color-light);
+}
+
+/* All body text: one size, set in one place */
+p,
+.price-card li,
+.quote-card blockquote,
+.faq-answer,
+.footer-items a {
+  font-size: var(--text-body);
+  line-height: 1.5;
 }
 
 .hero .per {
@@ -104,11 +116,11 @@ body {
 }
 
 .hero h1 {
-  max-width: 15ch;
+  max-width: 18ch;
   text-wrap: balance;
   margin-bottom: var(--space-5);
   font-size: 4rem;
-  letter-spacing: -0.025em;
+  letter-spacing: -0.03em;
   line-height: 0.9;
   color: var(--color-primary);
   font-family: var(--secondary-font);
@@ -118,7 +130,6 @@ body {
   max-width: 45ch;
   text-wrap: pretty;
   margin-bottom: var(--space-12);
-  font-size: 1rem;
   color: var(--color-muted);
 }
 
@@ -130,7 +141,7 @@ body {
 
 .hero-cta a {
   text-decoration: none;
-  color: var(--color-light);
+  color: var(--color-white);
   font-size: 1rem;
   border: 1px solid var(--color-primary);
   padding: var(--space-3) var(--space-8);
@@ -139,7 +150,7 @@ body {
 
 .hero-cta .cta-btn {
   background-color: var(--color-primary);
-  color: var(--color-light);
+  color: var(--color-white);
   padding: var(--space-3) var(--space-8);
   border-radius: 999px;
 }
@@ -148,7 +159,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: var(--space-20);
+  /* gap: var(--space-20); */
   padding: var(--space-10) 0;
   min-height: calc(100svh - var(--nav-height));
 }
@@ -169,28 +180,27 @@ body {
 }
 
 #features .features-text h2 {
-  font-size: 3rem;
-  letter-spacing: -0.03em;
-  color: var(--color-light);
+  font-size: var(--text-h2);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--color-white);
   font-family: var(--secondary-font);
 }
 
 #features .features-text p {
-  font-size: 1rem;
   color: var(--color-muted);
   margin-top: var(--space-5);
 }
 
 .subtitles {
   color: var(--color-muted);
-  font-size: 1rem;
   /* max-width: 29ch; */
 }
 
 .cards h3 {
-  color: var(--color-light);
+  color: var(--color-white);
   font-size: 1.75rem;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
   font-weight: lighter;
   margin: var(--space-4) 0 var(--space-2);
 }
@@ -221,35 +231,36 @@ body {
 .cards,
 .tab-panel,
 .pricing-grid,
-.signup-box {
+.signup-box,
+.footer {
   width: min(var(--content-width), 100% - 2 * var(--gutter));
   margin-inline: auto;
 }
 
 .how {
   padding: var(--section-top) 0 var(--section-bottom);
-  background-color: var(--color-dark);
+  background-color: var(--section-alt);
   text-align: center;
 }
 
 .how h2 {
-  font-size: 3rem;
-  letter-spacing: -0.03em;
-  color: var(--color-light);
+  font-size: var(--text-h2);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--color-white);
   font-family: var(--secondary-font);
 }
 
 .how p {
   color: var(--color-muted);
-  font-size: 1rem;
   margin: var(--space-5) 0 var(--space-8);
 }
 
 .tab-panel h3 {
-  color: var(--color-light);
+  color: var(--color-white);
   font-weight: lighter;
   font-size: 1.75rem;
-  letter-spacing: -0.035em;
+  letter-spacing: -0.02em;
   margin: var(--space-4) 0 var(--space-2);
 }
 
@@ -302,7 +313,6 @@ body {
 
 .step p {
   color: var(--color-muted);
-  font-size: 1rem;
   margin: 0;
   /* max-width: 29ch; */
 }
@@ -331,22 +341,21 @@ body {
 .toggle-txt {
   background: var(--color-accent);
   color: var(--color-accent-txt);
-  font-size: 1rem;
   border-radius: 999px;
   padding: var(--space-1) var(--space-4);
 }
 
 .pricing h2 {
-  font-size: 3rem;
-  letter-spacing: -0.03em;
-  color: var(--color-light);
+  font-size: var(--text-h2);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--color-white);
   font-family: var(--secondary-font);
   text-align: center;
 }
 
 .pricing .paragraph {
   color: var(--color-muted);
-  font-size: 1rem;
   margin: var(--space-5) 0 var(--space-12);
   text-align: center;
 }
@@ -410,22 +419,22 @@ body {
 
 .price-card h3 {
   font-size: 2rem;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.02em;
 }
 
 .price-card .p-head {
-  color: var(--color-light);
+  color: var(--color-white);
 }
 
 .amount {
   font-size: 2rem;
   font-weight: 600;
   margin: var(--space-10) 0 0;
-  color: var(--color-light);
+  color: var(--color-white);
 }
 
 .amount.amt {
-  color: var(--color-light);
+  color: var(--color-white);
 }
 
 .period {
@@ -434,12 +443,11 @@ body {
 
 .desc.des {
   color: var(--color-muted);
-  font-size: 1rem;
 }
 
 .price-card.popular {
   background: var(--surface);
-  color: white;
+  color: var(--color-white);
 }
 
 .pricing {
@@ -448,13 +456,12 @@ body {
 }
 
 .type {
-  color: var(--color-light);
+  color: var(--color-white);
   font-size: 1rem;
 }
 
 .other-li {
-  color: var(--color-light);
-  font-size: 1rem;
+  color: var(--color-white);
 }
 
 .price-card.popular .period {
@@ -497,7 +504,7 @@ body {
 
 .price-card .btn-outline {
   background: transparent;
-  color: var(--color-light);
+  color: var(--color-white);
 }
 
 .badge {
@@ -514,16 +521,16 @@ body {
 
 .container h2 {
   text-align: center;
-  font-size: 3rem;
-  letter-spacing: -0.03em;
-  color: var(--color-light);
+  font-size: var(--text-h2);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--color-white);
   font-family: var(--secondary-font);
 }
 
 .section-sub {
   margin: var(--space-5) 0 var(--section-top);
   color: var(--color-muted);
-  font-size: 1rem;
   text-align: center;
 }
 
@@ -586,10 +593,10 @@ body {
 }
 
 .quote-card blockquote {
-  font-size: 1rem;
+  font-size: 0.9rem;
   line-height: 1.5;
   flex: 1;
-  color: var(--color-light);
+  color: var(--color-white);
 }
 
 .person {
@@ -621,9 +628,10 @@ body {
 }
 
 .faq h2 {
-  font-size: 3rem;
-  letter-spacing: -0.03em;
-  color: var(--color-light);
+  font-size: var(--text-h2);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  color: var(--color-white);
   font-family: var(--secondary-font);
   text-align: center;
 }
@@ -643,9 +651,9 @@ body {
   border: none;
   text-align: left;
   font-family: var(--primary-font);
-  font-size: 1.25rem;
+  font-size: 1rem;
   color: var(--color-light);
-  font-weight: 500;
+  /* font-weight: 500; */
   padding: var(--space-5) 0;
   cursor: pointer;
   display: flex;
@@ -684,7 +692,7 @@ body {
 /* 2. the purple box (its width comes from the shared rule near the top) */
 .signup-box {
   padding: var(--space-20) var(--space-16);
-  background: var(--color-primary);
+  background: var(--surface);
   border-radius: var(--radius);
   text-align: center;
 }
@@ -693,15 +701,15 @@ body {
 .signup h2 {
   margin-bottom: var(--space-4);
   font-family: var(--secondary-font);
-  font-size: 3rem;
+  font-size: var(--text-h2);
   line-height: 1.2;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.025em;
   color: var(--color-light);
 }
 
 .signup-box p {
   margin-bottom: var(--space-8);
-  color: #e3dafc; /* soft lavender, quieter than the heading */
+  color: var(--color-muted); /* soft lavender, quieter than the heading */
 }
 
 /* 4. the form */
@@ -725,6 +733,10 @@ body {
   font-size: 1rem;
 }
 
+.signup-form .btn {
+  background: var(--color-primary);
+}
+
 .signup-form input {
   flex: 1 1 240px;
   min-width: 0;
@@ -734,46 +746,62 @@ body {
 
 .signup-form .btn {
   padding: 0 var(--space-6);
-  color: white;
+  color: var(--color-white);
   cursor: pointer;
 }
 
-@media (max-width: 600px) {
-  :root {
-    --gutter: 20px;
-    --section-top: 64px;
-    --section-bottom: 80px;
-  }
+Input:focus {
+  outline: 1px solid var(--color-primary);
+  outline-offset: 1px;
+}
 
-  .hero h1 {
-    font-size: 3rem;
-  }
+footer {
+  border-top: 1px solid var(--border);
+}
 
-  #features .features-text h2,
-  .how h2,
-  .pricing h2,
-  .container h2,
-  .faq h2 {
-    font-size: 2.25rem;
-    line-height: 1.2;
-  }
+.footer {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--space-12);
+  padding: var(--space-20) 0;
+}
 
-  .toggle-wrap {
-    flex-wrap: wrap;
-    gap: var(--space-4);
-  }
+.footer p {
+  margin-top: var(--space-4);
+  color: var(--color-white);
+    color: var(--color-muted);
+}
 
-  .price-card {
-    padding: var(--space-6);
-  }
+.footer-links {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  gap: var(--space-16);
+}
 
-  .badge {
-    left: var(--space-6);
-  }
+.footer-items h4 {
+  margin-bottom: var(--space-4);
+  color: var(--color-white);
+}
+
+.footer-items ul {
+  list-style: none;
+}
+
+.footer-items li {
+  margin-bottom: var(--space-2);
+}
+
+.footer-items a {
+  color: var(--color-muted);
+  text-decoration: none;
+}
+
+.footer-items a:hover {
+  color: var(--color-light);
 }
 
 /* ---------- smaller screens ---------- */
-@media (max-width: 900px) {
+@media (max-width: 1100px) {
   .navbar {
     gap: var(--space-4);
   }
@@ -821,5 +849,57 @@ body {
   .step {
     aspect-ratio: auto;
     padding: var(--space-10) var(--space-6);
+  }
+
+  .footer {
+    grid-template-columns: 1fr;
+    padding: var(--space-16) 0;
+  }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+@media (max-width: 600px) {
+  :root {
+    --text-h2: 2rem;
+    --gutter: 20px;
+    --section-top: 64px;
+    --section-bottom: 80px;
+  }
+
+  .hero h1 {
+    font-size: 3rem;
+  }
+
+  .toggle-wrap {
+    flex-wrap: wrap;
+    gap: var(--space-4);
+  }
+
+  .price-card {
+    padding: var(--space-6);
+  }
+
+  .badge {
+    left: var(--space-6);
+  }
+
+  .signup-box {
+    padding: var(--space-12) var(--space-6);
+  }
+
+  .footer-links {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-8);
   }
 }
